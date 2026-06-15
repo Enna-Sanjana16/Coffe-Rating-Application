@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Rating Application</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf6f0;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+        .app-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 { color: #6f4e37; text-align: center; }
+        .coffee-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        button {
+            background-color: #6f4e37;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #5d4037; }
+        .vote-count { font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>Coffee Menu</h1>
+    <div id="coffee-list">
+        </div>
+</div>
+
+<script>
+    const initialCoffees = [
+        { id: 1, name: "Espresso", votes: 0 },
+        { id: 2, name: "Latte", votes: 0 },
+        { id: 3, name: "Cappuccino", votes: 0 },
+        { id: 4, name: "Mocha", votes: 0 }
+    ];
+
+    let coffeeData = JSON.parse(localStorage.getItem('coffeeVotes')) || initialCoffees;
+
+    function renderList() {
+        const listContainer = document.getElementById('coffee-list');
+        listContainer.innerHTML = '';
+
+        coffeeData.forEach(coffee => {
+            const item = document.createElement('div');
+            item.className = 'coffee-item';
+            item.innerHTML = `
+                <span>${coffee.name}</span>
+                <span>
+                    <span class="vote-count">${coffee.votes} votes</span>
+                    <button onclick="vote(${coffee.id})">Vote</button>
+                </span>
+            `;
+            listContainer.appendChild(item);
+        });
+    }
+
+    function vote(id) {
+        coffeeData = coffeeData.map(coffee => {
+            if (coffee.id === id) {
+                return { ...coffee, votes: coffee.votes + 1 };
+            }
+            return coffee;
+        });
+        localStorage.setItem('coffeeVotes', JSON.stringify(coffeeData));
+        
+        renderList();
+    }
+
+    renderList();
+</script>
+
+</body>
+</html>
